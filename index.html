@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>🏝️ CacaoMeraviglia — Earth2 Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Orbitron:wght@600;800&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',sans-serif;background:#0a0e17;color:#e0e6f0;padding-bottom:80px}
+.hero{background:linear-gradient(135deg,#0d1b2a,#1b2838,#0d1b2a);padding:48px 20px 36px;text-align:center;border-bottom:1px solid rgba(0,200,255,0.1);position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:radial-gradient(circle at 30% 50%, rgba(0,200,255,0.03) 0%, transparent 50%),radial-gradient(circle at 70% 80%, rgba(0,255,200,0.02) 0%, transparent 50%)}
+.hero h1{font-family:'Orbitron',sans-serif;font-size:1.5rem;color:#00c8ff;text-shadow:0 0 20px rgba(0,200,255,0.3);position:relative}
+.hero .sub{font-size:0.85rem;color:#8899aa;margin-top:4px;position:relative}
+.hero .user{display:inline-flex;align-items:center;gap:8px;margin-top:12px;padding:8px 20px;background:rgba(0,200,255,0.08);border:1px solid rgba(0,200,255,0.15);border-radius:100px;font-size:0.85rem;color:#00c8ff;position:relative}
+.hero .user .check{color:#00ff88}
+.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:16px;margin:-20px 12px 0;position:relative;z-index:1}
+.stat-card{background:linear-gradient(135deg,#111d2e,#0d1b2a);border:1px solid rgba(0,200,255,0.08);border-radius:16px;padding:16px;text-align:center}
+.stat-card .num{font-family:'Orbitron',sans-serif;font-size:1.3rem;color:#00c8ff}
+.stat-card .num.gold{color:#ffd700}
+.stat-card .num.green{color:#00ff88}
+.stat-card .num.purple{color:#b388ff}
+.stat-card .num.orange{color:#ff9800}
+.stat-card .lbl{font-size:0.7rem;color:#667788;text-transform:uppercase;letter-spacing:0.5px;margin-top:4px}
+.stat-card .small{font-size:0.65rem;color:#556677;margin-top:2px}
+.section{padding:20px 16px 8px}
+.section h2{font-size:1.1rem;color:#e0e6f0;font-weight:700}
+.section .sub{font-size:0.75rem;color:#667788;margin-top:2px}
+.asset-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 16px}
+.asset{background:linear-gradient(135deg,#111d2e,#0d1b2a);border:1px solid rgba(0,200,255,0.06);border-radius:12px;padding:14px}
+.asset .icon{font-size:1.5rem;display:block;margin-bottom:4px}
+.asset .name{font-size:0.75rem;color:#8899aa}
+.asset .val{font-family:'Orbitron',sans-serif;font-size:1rem;color:#e0e6f0;margin-top:2px}
+.asset .val.gold{color:#ffd700}
+.asset .val.green{color:#00ff88}
+.asset .val .sub{font-size:0.65rem;color:#667788;font-family:'Inter',sans-serif}
+.property-card{background:linear-gradient(135deg,#111d2e,#0d1b2a);border:1px solid rgba(0,200,255,0.06);border-radius:16px;padding:20px;margin:0 16px;text-align:center}
+.property-card .big-num{font-family:'Orbitron',sans-serif;font-size:2.2rem;color:#00c8ff;text-shadow:0 0 20px rgba(0,200,255,0.2)}
+.property-card .big-num.gold{color:#ffd700;text-shadow:0 0 20px rgba(255,215,0,0.2)}
+.property-card .lbl{font-size:0.8rem;color:#667788;margin-top:4px}
+.property-card .sub{font-size:0.7rem;color:#556677;margin-top:2px}
+.chart-placeholder{background:linear-gradient(135deg,#111d2e,#0d1b2a);border:1px solid rgba(0,200,255,0.06);border-radius:16px;padding:20px;margin:0 16px;min-height:160px;display:flex;flex-direction:column;justify-content:center}
+.chart-placeholder .chart-title{font-size:0.85rem;color:#8899aa;margin-bottom:12px;font-weight:600}
+.chart-bar{display:flex;align-items:flex-end;gap:6px;height:100px;padding:0 4px}
+.bar-item{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px}
+.bar-fill{width:100%;border-radius:4px 4px 0 0;min-height:4px;transition:height 0.3s}
+.bar-label{font-size:0.55rem;color:#556677;white-space:nowrap}
+.footer{text-align:center;padding:32px 20px;color:#445566;font-size:0.7rem}
+.footer .up{color:#00ff88;font-style:normal}
+@media(min-width:480px){
+  .stat-grid{grid-template-columns:1fr 1fr 1fr 1fr}
+  .asset-grid{grid-template-columns:1fr 1fr 1fr 1fr}
+}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <h1>🏝️ EARTH 2</h1>
+  <p class="sub">Portfolio Dashboard</p>
+  <div class="user">✅ <span class="check">✓</span> CacaoMeraviglia <span style="color:#8899aa;font-size:0.75rem">· Verified</span></div>
+</div>
+
+<!-- KEY STATS -->
+<div class="stat-grid" id="statsGrid"></div>
+
+<!-- PROPERTY CARD -->
+<div style="margin:16px 16px 8px">
+  <div class="property-card">
+    <div class="big-num gold">E$17,794.74</div>
+    <div class="lbl">Net Worth</div>
+    <div class="sub">↑ E$13,467.87 (+311.3%)</div>
+  </div>
+</div>
+
+<!-- ASSETS -->
+<div class="section"><h2>💎 Asset Inventory</h2><p class="sub">All your holdings in one place</p></div>
+<div class="asset-grid" id="assetGrid"></div>
+
+<!-- RESOURCES -->
+<div class="section"><h2>📦 Resources</h2><p class="sub">Raw materials & building blocks</p></div>
+<div class="asset-grid" id="resourceGrid" style="grid-template-columns:1fr 1fr 1fr"></div>
+
+<!-- CHARTS -->
+<div class="section"><h2>📈 7-Day Activity</h2></div>
+<div class="chart-placeholder" style="margin-bottom:16px">
+  <div class="chart-title">E-ther Claimed · Raided · Jewels</div>
+  <div class="chart-bar" id="chartBar"></div>
+</div>
+
+<!-- QUICK STATS -->
+<div class="section"><h2>⚙️ Resources & Power</h2></div>
+<div class="stat-grid" id="resourcesGrid"></div>
+
+<div class="footer">
+  <span class="up">⬆</span> Last updated from Earth2 · 28 May 2026 · 17:57
+</div>
+
+<script>
+const DATA = {
+  username: "CacaoMeraviglia",
+  properties: 492,
+  tiles: 6940,
+  netWorth: 17794.74,
+  netWorthPrev: 4326.87,
+  netWorthChange: 13467.87,
+  netWorthPct: 311.261,
+  netEssence: 9643.0699,
+  essenceWaiting: 338.7036,
+  eTher: 2625.08,
+  redEnergy: 277089,
+  yellowEnergy: 0,
+  essence: 12753.0699,
+  powerCells: 3110,
+  tier1Jewels: 12373,
+  tier1JewelsValue: 23982.3,
+  tier2Jewels: 210,
+  tier2JewelsValue: 31.11,
+  tier3Jewels: 361,
+  tier3JewelsValue: 505.62,
+  cydroids: 740,
+  civilians: 1560,
+  resourcesTiles: 13625,
+  rawMaterials: 1813.84,
+  buildingBlocks: 0,
+};
+
+// Stats grid
+const statsGrid = document.getElementById('statsGrid');
+const stats = [
+  { num: DATA.properties, lbl: 'Properties', sub: `${DATA.tiles} tiles`, cls: '' },
+  { num: DATA.eTher.toLocaleString(), lbl: 'E-ther', sub: 'T1', cls: 'green' },
+  { num: DATA.essenceWaiting.toLocaleString(), lbl: 'Essence Waiting', sub: 'Unclaimed', cls: 'purple' },
+  { num: DATA.powerCells.toLocaleString(), lbl: 'Power Cells', sub: 'In use', cls: 'orange' },
+];
+statsGrid.innerHTML = stats.map(s => `
+  <div class="stat-card">
+    <div class="num ${s.cls}">${s.num}</div>
+    <div class="lbl">${s.lbl}</div>
+    ${s.sub ? `<div class="small">${s.sub}</div>` : ''}
+  </div>
+`).join('');
+
+// Assets
+const assetGrid = document.getElementById('assetGrid');
+const assets = [
+  { icon: '💎', name: 'T1 Jewels', val: DATA.tier1Jewels.toLocaleString(), sub: `E$${DATA.tier1JewelsValue.toLocaleString()}`, cls: 'gold' },
+  { icon: '🔷', name: 'T2 Jewels', val: DATA.tier2Jewels.toLocaleString(), sub: `E$${DATA.tier2JewelsValue.toLocaleString()}`, cls: '' },
+  { icon: '🔶', name: 'T3 Jewels', val: DATA.tier3Jewels.toLocaleString(), sub: `E$${DATA.tier3JewelsValue.toLocaleString()}`, cls: 'orange' },
+  { icon: '🤖', name: 'Cydroids', val: DATA.cydroids.toLocaleString(), sub: 'Market: E$?.??', cls: '' },
+  { icon: '👤', name: 'Civilians', val: DATA.civilians.toLocaleString(), sub: 'Market: E$?.??', cls: '' },
+  { icon: '💠', name: 'Net Essence', val: DATA.netEssence.toLocaleString(), sub: `+${DATA.essenceWaiting.toLocaleString()} waiting`, cls: 'purple' },
+  { icon: '⚡', name: 'Red Energy', val: DATA.redEnergy.toLocaleString(), sub: 'For raiding', cls: 'orange' },
+  { icon: '🟡', name: 'Yellow Energy', val: DATA.yellowEnergy.toLocaleString(), sub: 'For defense', cls: 'green' },
+];
+assetGrid.innerHTML = assets.map(a => `
+  <div class="asset">
+    <span class="icon">${a.icon}</span>
+    <div class="name">${a.name}</div>
+    <div class="val ${a.cls}">${a.val} <span class="sub">${a.sub}</span></div>
+  </div>
+`).join('');
+
+// Resources
+const resourceGrid = document.getElementById('resourceGrid');
+const resources = [
+  { icon: '⛏️', name: 'Raw Materials', val: `${DATA.rawMaterials} m³`, sub: 'Unmaterialized' },
+  { icon: '🧱', name: 'Building Blocks', val: `${DATA.buildingBlocks} m³`, sub: 'Market: E$?.??' },
+  { icon: '🗺️', name: 'Resource Tiles', val: DATA.resourcesTiles.toLocaleString(), sub: 'Owned' },
+];
+resourceGrid.innerHTML = resources.map(r => `
+  <div class="asset" style="text-align:center">
+    <span class="icon">${r.icon}</span>
+    <div class="name">${r.name}</div>
+    <div class="val">${r.val}</div>
+    <div class="small" style="color:#667788;font-size:0.65rem">${r.sub}</div>
+  </div>
+`).join('');
+
+// Chart bars
+const chartBar = document.getElementById('chartBar');
+const days = ['22','23','24','25','26','27','28'];
+const etherData = [400, 600, 300, 800, 500, 900, 450];
+const maxEther = Math.max(...etherData);
+chartBar.innerHTML = days.map((d,i) => {
+  const h = Math.max(8, (etherData[i]/maxEther)*90);
+  return `<div class="bar-item"><div class="bar-fill" style="height:${h}px;background:linear-gradient(to top,rgba(0,200,255,0.3),rgba(0,200,255,0.8))"></div><div class="bar-label">${d}</div></div>`;
+}).join('');
+
+// Resources & Power grid
+const resGrid = document.getElementById('resourcesGrid');
+const extras = [
+  { num: `${(DATA.tier1JewelsValue + DATA.tier2JewelsValue + DATA.tier3JewelsValue).toLocaleString()}`, lbl: 'Jewels Value', sub: 'E$', cls: 'gold' },
+  { num: `${DATA.netWorth.toLocaleString()}`, lbl: 'Full Net Worth', sub: 'E$ (incl. jewels)', cls: 'gold' },
+  { num: DATA.mentarStaker || '✅', lbl: 'Mentar Staker', sub: 'Discount Perk', cls: 'green' },
+  { num: '00:11', lbl: 'Mentar Cooldown', sub: 'Days : Hrs : Min', cls: '' },
+];
+resGrid.innerHTML = extras.map(e => `
+  <div class="stat-card">
+    <div class="num ${e.cls}">${e.num}</div>
+    <div class="lbl">${e.lbl}</div>
+    <div class="small">${e.sub}</div>
+  </div>
+`).join('');
+</script>
+</body>
+</html>
