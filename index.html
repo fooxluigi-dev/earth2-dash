@@ -2,377 +2,706 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>CacaoMeraviglia — Earth2 Portfolio</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EARTH2 // NEXUS CONTROL</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Rajdhani:wght@300;400;500;600;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
 :root{
-  --bg:#0a0e1a;
-  --card:#111827;
-  --card2:#1a1f35;
-  --accent:#00f0ff;
-  --accent2:#7c3aed;
-  --accent3:#f59e0b;
-  --green:#10b981;
-  --red:#ef4444;
-  --text:#e2e8f0;
-  --text-dim:#64748b;
-  --glow:0 0 20px rgba(0,240,255,0.15);
+  --bg-primary: #0a0e1a;
+  --bg-secondary: #0d1225;
+  --bg-card: rgba(12,20,40,0.7);
+  --accent: #00f0ff;
+  --accent2: #7b2ff7;
+  --accent3: #ff2d95;
+  --cyan: #00e5ff;
+  --purple: #7c4dff;
+  --green: #00e676;
+  --yellow: #ffea00;
+  --orange: #ff6d00;
+  --red: #ff1744;
+  --text: #e0e8ff;
+  --text-dim: rgba(180,200,255,0.5);
+  --border: rgba(0,240,255,0.15);
+  --glow: 0 0 20px rgba(0,240,255,0.15);
 }
+
 body{
-  font-family:'Inter',sans-serif;
-  background:var(--bg);
-  color:var(--text);
-  min-height:100vh;
-  overflow-x:hidden;
-  padding-bottom:80px;
+  background: var(--bg-primary);
+  color: var(--text);
+  font-family: 'Rajdhani', sans-serif;
+  overflow-x: hidden;
+  min-height: 100vh;
 }
+
+/* Animated background grid */
 body::before{
   content:'';
   position:fixed;
   inset:0;
   background:
-    radial-gradient(ellipse at 20% 50%, rgba(124,58,237,0.08) 0%, transparent 60%),
-    radial-gradient(ellipse at 80% 20%, rgba(0,240,255,0.06) 0%, transparent 50%),
-    radial-gradient(ellipse at 50% 80%, rgba(245,158,11,0.04) 0%, transparent 50%);
+    linear-gradient(rgba(0,240,255,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,240,255,0.03) 1px, transparent 1px);
+  background-size: 60px 60px;
   pointer-events:none;
   z-index:0;
 }
-.container{position:relative;z-index:1;max-width:600px;margin:0 auto;padding:0 16px}
 
-/* HERO */
-.hero{
-  padding:60px 20px 40px;
-  text-align:center;
-  position:relative;
+/* Floating particles */
+.particles{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:1;
+  overflow:hidden;
 }
-.hero::after{
-  content:'';
+.p{
   position:absolute;
-  bottom:0;
-  left:10%;
-  right:10%;
-  height:1px;
-  background:linear-gradient(90deg,transparent,var(--accent),transparent);
-}
-.hero .planet{
-  width:72px;
-  height:72px;
+  width:3px;
+  height:3px;
+  background:var(--accent);
   border-radius:50%;
-  margin:0 auto 16px;
-  background:linear-gradient(135deg,var(--accent2),var(--accent));
-  box-shadow:0 0 40px rgba(124,58,237,0.3), 0 0 80px rgba(0,240,255,0.1);
+  opacity:0;
+  animation:float linear infinite;
+}
+@keyframes float{
+  0%{transform:translateY(100vh) scale(0);opacity:0}
+  10%{opacity:0.8}
+  90%{opacity:0.4}
+  100%{transform:translateY(-10vh) scale(1);opacity:0}
+}
+
+.p:nth-child(1){left:10%;animation-duration:12s;animation-delay:0s;width:2px;height:2px}
+.p:nth-child(2){left:20%;animation-duration:15s;animation-delay:2s;width:4px;height:4px;background:var(--purple)}
+.p:nth-child(3){left:30%;animation-duration:18s;animation-delay:1s;width:2px;height:2px}
+.p:nth-child(4){left:40%;animation-duration:14s;animation-delay:3s;width:3px;height:3px;background:var(--accent3)}
+.p:nth-child(5){left:50%;animation-duration:16s;animation-delay:0.5s;width:2px;height:2px}
+.p:nth-child(6){left:60%;animation-duration:13s;animation-delay:2.5s;width:4px;height:4px}
+.p:nth-child(7){left:70%;animation-duration:17s;animation-delay:1.5s;width:2px;height:2px;background:var(--accent2)}
+.p:nth-child(8){left:80%;animation-duration:11s;animation-delay:3.5s;width:3px;height:3px}
+.p:nth-child(9){left:90%;animation-duration:19s;animation-delay:0.8s;width:2px;height:2px}
+.p:nth-child(10){left:15%;animation-duration:20s;animation-delay:4s;width:3px;height:3px;background:var(--accent)}
+.p:nth-child(11){left:55%;animation-duration:14s;animation-delay:1.2s;width:2px;height:2px;background:var(--purple)}
+.p:nth-child(12){left:75%;animation-duration:16s;animation-delay:2.8s;width:4px;height:4px}
+
+/* Top bar */
+.top-bar{
+  position:relative;
+  z-index:10;
   display:flex;
+  justify-content:space-between;
   align-items:center;
-  justify-content:center;
-  font-size:2rem;
-  animation:pulse 3s ease-in-out infinite;
+  padding:16px 32px;
+  border-bottom:1px solid var(--border);
+  background:rgba(10,14,26,0.8);
+  backdrop-filter:blur(20px);
 }
-@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
-.hero h1{
-  font-family:'Orbitron',monospace;
-  font-size:1.4rem;
-  font-weight:700;
-  letter-spacing:2px;
-  text-transform:uppercase;
-  background:linear-gradient(135deg,var(--accent),var(--accent2));
-  -webkit-background-clip:text;
-  -webkit-text-fill-color:transparent;
-}
-.hero .sub{
-  font-size:0.8rem;
-  color:var(--text-dim);
-  margin-top:6px;
-  letter-spacing:3px;
-  text-transform:uppercase;
-}
-.hero .tag{
-  display:inline-block;
-  margin-top:16px;
-  padding:6px 16px;
-  border-radius:100px;
-  border:1px solid rgba(0,240,255,0.2);
-  font-size:0.7rem;
-  letter-spacing:1px;
-  color:var(--accent);
-  text-transform:uppercase;
-}
-
-/* NET WORTH */
-.net-worth{
-  background:linear-gradient(135deg,var(--card),var(--card2));
-  border-radius:24px;
-  padding:28px 24px;
-  margin:0 0 16px;
-  border:1px solid rgba(0,240,255,0.08);
-  position:relative;
-  overflow:hidden;
-}
-.net-worth::before{
-  content:'';
-  position:absolute;
-  top:-50%;
-  right:-50%;
-  width:200%;
-  height:200%;
-  background:radial-gradient(circle at 70% 30%, rgba(0,240,255,0.03) 0%, transparent 50%);
-}
-.net-worth .label{
-  font-size:0.7rem;
-  text-transform:uppercase;
-  letter-spacing:2px;
-  color:var(--text-dim);
-}
-.net-worth .value{
-  font-family:'Orbitron',monospace;
-  font-size:2.2rem;
-  font-weight:900;
-  background:linear-gradient(135deg,#fff,var(--accent));
-  -webkit-background-clip:text;
-  -webkit-text-fill-color:transparent;
-  margin-top:4px;
-}
-.net-worth .change{
-  display:inline-block;
-  padding:4px 12px;
-  border-radius:100px;
-  font-size:0.75rem;
-  font-weight:600;
-  margin-top:8px;
-  background:rgba(16,185,129,0.1);
-  color:var(--green);
-  border:1px solid rgba(16,185,129,0.2);
-}
-
-/* STATS GRID */
-.stats-grid{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:10px;
-  margin-bottom:16px;
-}
-.stat-card{
-  background:var(--card);
-  border-radius:16px;
-  padding:18px 16px;
-  border:1px solid rgba(255,255,255,0.04);
-  position:relative;
-  overflow:hidden;
-}
-.stat-card .icon{font-size:1.3rem;margin-bottom:6px}
-.stat-card .num{
-  font-family:'Orbitron',monospace;
+.top-left{display:flex;align-items:center;gap:16px}
+.logo{
+  font-family:'Orbitron',sans-serif;
   font-size:1.1rem;
   font-weight:700;
-  color:#fff;
+  color:var(--accent);
+  text-shadow:0 0 20px rgba(0,240,255,0.3);
+  letter-spacing:3px;
 }
-.stat-card .num small{font-size:0.6rem;color:var(--text-dim);font-family:'Inter',sans-serif;font-weight:400}
-.stat-card .lbl{
+.logo small{
+  display:block;
+  font-family:'Rajdhani',sans-serif;
+  font-size:0.55rem;
+  font-weight:400;
+  color:var(--text-dim);
+  letter-spacing:4px;
+  text-transform:uppercase;
+}
+.top-status{
+  display:flex;
+  align-items:center;gap:8px;
   font-size:0.7rem;
   color:var(--text-dim);
-  text-transform:uppercase;
+  font-weight:500;
   letter-spacing:0.5px;
-  margin-top:2px;
+  text-transform:uppercase;
 }
-.stat-card.wide{grid-column:span 2}
+.status-dot{
+  width:6px;height:6px;
+  border-radius:50%;
+  background:var(--green);
+  box-shadow:0 0 10px rgba(0,230,118,0.5);
+  animation:pulse-dot 2s infinite;
+}
+@keyframes pulse-dot{0%,100%{opacity:1}50%{opacity:0.4}}
+.top-right{
+  display:flex;
+  align-items:center;gap:24px;
+  font-size:0.7rem;
+  color:var(--text-dim);
+  font-family:'Orbitron',sans-serif;
+  letter-spacing:1px;
+}
+.top-right .time{color:var(--accent)}
 
-/* SECTION */
-.section-title{
-  font-family:'Orbitron',monospace;
-  font-size:0.75rem;
+/* Main grid */
+.main-grid{
+  position:relative;
+  z-index:5;
+  display:grid;
+  grid-template-columns:280px 1fr 280px;
+  gap:16px;
+  padding:16px 24px;
+  min-height:calc(100vh - 60px);
+}
+
+/* Panels */
+.panel{
+  background:var(--bg-card);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:16px;
+  backdrop-filter:blur(12px);
+  box-shadow:var(--glow);
+}
+.panel-title{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:12px;
+  padding-bottom:8px;
+  border-bottom:1px solid var(--border);
+  font-family:'Orbitron',sans-serif;
+  font-size:0.6rem;
+  font-weight:600;
   letter-spacing:2px;
   text-transform:uppercase;
   color:var(--accent);
-  margin:24px 0 12px;
-  display:flex;
-  align-items:center;
-  gap:8px;
 }
-.section-title::after{
-  content:'';
-  flex:1;
-  height:1px;
-  background:linear-gradient(90deg,rgba(0,240,255,0.3),transparent);
+.panel-title small{
+  font-family:'Rajdhani',sans-serif;
+  font-size:0.55rem;
+  color:var(--text-dim);
+  letter-spacing:0.5px;
+  text-transform:none;
 }
 
-/* ASSET CARDS */
+/* Left panel stats */
+.stat-block{
+  margin-bottom:14px;
+}
+.stat-label{
+  font-size:0.6rem;
+  text-transform:uppercase;
+  letter-spacing:1px;
+  color:var(--text-dim);
+  margin-bottom:2px;
+  display:flex;
+  justify-content:space-between;
+}
+.stat-value{
+  font-family:'Orbitron',sans-serif;
+  font-size:1.4rem;
+  font-weight:700;
+  color:var(--text);
+  text-shadow:0 0 10px rgba(0,240,255,0.2);
+}
+.stat-value.cyan{color:var(--accent)}
+.stat-value.purple{color:var(--purple)}
+.stat-value.green{color:var(--green)}
+.stat-value.pink{color:var(--accent3)}
+.stat-value .change{
+  font-size:0.6rem;
+  font-family:'Rajdhani',sans-serif;
+  font-weight:600;
+  margin-left:6px;
+}
+.stat-value .change.up{color:var(--green)}
+.stat-value .change.down{color:var(--red)}
+.stat-bar{
+  height:3px;
+  background:rgba(255,255,255,0.05);
+  border-radius:2px;
+  margin-top:6px;
+  overflow:hidden;
+}
+.stat-bar .fill{
+  height:100%;
+  border-radius:2px;
+  transition:width 1s ease;
+}
+.stat-bar .fill.accent{background:var(--accent);box-shadow:0 0 8px rgba(0,240,255,0.3)}
+.stat-bar .fill.purple{background:var(--purple);box-shadow:0 0 8px rgba(124,77,255,0.3)}
+.stat-bar .fill.green{background:var(--green);box-shadow:0 0 8px rgba(0,230,118,0.3)}
+.stat-bar .fill.pink{background:var(--accent3);box-shadow:0 0 8px rgba(255,45,149,0.3)}
+
+/* Center globe area */
+.center-area{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  position:relative;
+  background:var(--bg-card);
+  border:1px solid var(--border);
+  border-radius:12px;
+  backdrop-filter:blur(12px);
+  box-shadow:var(--glow);
+  padding:20px;
+  min-height:500px;
+  overflow:hidden;
+}
+.center-area::before{
+  content:'';
+  position:absolute;
+  inset:0;
+  background:
+    radial-gradient(circle at 50% 50%, rgba(0,240,255,0.03) 0%, transparent 60%),
+    radial-gradient(circle at 30% 70%, rgba(124,77,255,0.02) 0%, transparent 40%);
+  pointer-events:none;
+}
+
+/* Holographic globe */
+.globe-container{
+  position:relative;
+  width:280px;
+  height:280px;
+  margin:10px auto;
+}
+.globe-ring{
+  position:absolute;
+  inset:0;
+  border-radius:50%;
+  border:1.5px solid rgba(0,240,255,0.15);
+  animation:spin 20s linear infinite;
+}
+.globe-ring:nth-child(2){
+  border-color:rgba(124,77,255,0.1);
+  transform:rotateX(60deg);
+  animation:spin 25s linear infinite reverse;
+}
+.globe-ring:nth-child(3){
+  border-color:rgba(0,240,255,0.08);
+  transform:rotateY(45deg) rotateX(30deg);
+  animation:spin 30s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+/* Second ring maintains its initial transform */
+.globe-ring:nth-child(2){
+  border-color:rgba(124,77,255,0.1);
+  animation:spin2 25s linear infinite reverse;
+}
+@keyframes spin2{to{transform:rotateX(60deg) rotate(360deg)}}
+.globe-ring:nth-child(3){
+  border-color:rgba(0,240,255,0.08);
+  animation:spin3 30s linear infinite;
+}
+@keyframes spin3{to{transform:rotateY(45deg) rotateX(30deg) rotate(360deg)}}
+
+.globe-core{
+  position:absolute;
+  inset:25px;
+  border-radius:50%;
+  background:radial-gradient(circle at 35% 35%, rgba(0,240,255,0.15) 0%, rgba(124,77,255,0.08) 40%, rgba(10,14,26,0.8) 70%);
+  box-shadow:
+    0 0 60px rgba(0,240,255,0.1),
+    inset 0 0 60px rgba(0,240,255,0.05);
+  animation:pulse-globe 4s ease-in-out infinite;
+}
+@keyframes pulse-globe{
+  0%,100%{box-shadow:0 0 60px rgba(0,240,255,0.1), inset 0 0 60px rgba(0,240,255,0.05)}
+  50%{box-shadow:0 0 80px rgba(0,240,255,0.15), inset 0 0 80px rgba(0,240,255,0.08)}
+}
+
+.globe-dot{
+  position:absolute;
+  width:6px;height:6px;
+  border-radius:50%;
+  box-shadow:0 0 12px currentColor;
+  animation:dotPulse 3s ease-in-out infinite;
+}
+@keyframes dotPulse{0%,100%{opacity:0.8;transform:scale(1)}50%{opacity:1;transform:scale(1.5)}}
+.dot1{top:38%;left:52%;color:var(--accent);animation-delay:0s}
+.dot2{top:45%;left:48%;color:var(--green);animation-delay:0.5s}
+.dot3{top:30%;left:55%;color:var(--accent3);animation-delay:1s}
+.dot4{top:55%;left:40%;color:var(--purple);animation-delay:1.5s}
+.dot5{top:42%;left:58%;color:var(--yellow);animation-delay:2s}
+.dot6{top:35%;left:45%;color:var(--accent);animation-delay:0.8s}
+.dot7{top:50%;left:55%;color:var(--green);animation-delay:1.3s}
+
+/* Connection lines */
+.dot-line{
+  position:absolute;
+  height:1px;
+  background:linear-gradient(90deg, transparent, var(--accent), transparent);
+  opacity:0.3;
+  animation:linePulse 4s ease-in-out infinite;
+}
+@keyframes linePulse{0%,100%{opacity:0.15}50%{opacity:0.35}}
+
+/* Globe label */
+.globe-label{
+  text-align:center;
+  margin-top:8px;
+}
+.globe-label .main{
+  font-family:'Orbitron',sans-serif;
+  font-size:1.2rem;
+  font-weight:700;
+  color:var(--accent);
+  text-shadow:0 0 30px rgba(0,240,255,0.3);
+  letter-spacing:4px;
+}
+.globe-label .sub{
+  font-size:0.6rem;
+  color:var(--text-dim);
+  letter-spacing:3px;
+  text-transform:uppercase;
+  margin-top:2px;
+}
+
+/* Right panel */
 .asset-grid{
   display:grid;
   grid-template-columns:1fr 1fr;
-  gap:8px;
+  gap:6px;
 }
-.asset-item{
-  background:var(--card);
-  border-radius:12px;
-  padding:14px;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  border:1px solid rgba(255,255,255,0.04);
+.asset-card{
+  background:rgba(0,240,255,0.03);
+  border:1px solid rgba(0,240,255,0.08);
+  border-radius:8px;
+  padding:10px;
+  text-align:center;
   transition:all 0.2s;
 }
-.asset-item:hover{
-  border-color:rgba(0,240,255,0.15);
-  transform:translateY(-1px);
+.asset-card:hover{
+  border-color:rgba(0,240,255,0.3);
+  box-shadow:0 0 15px rgba(0,240,255,0.08);
 }
-.asset-item .left{display:flex;align-items:center;gap:10px}
-.asset-item .a-icon{font-size:1.3rem}
-.asset-item .a-name{font-size:0.8rem;font-weight:500;color:#fff}
-.asset-item .a-name small{display:block;font-size:0.6rem;color:var(--text-dim);font-weight:400}
-.asset-item .a-value{font-size:0.9rem;font-weight:700;font-family:'Orbitron',monospace;color:var(--accent)}
-.asset-item .a-value small{font-size:0.6rem;color:var(--text-dim);font-family:'Inter',sans-serif;font-weight:400}
+.asset-card .a-icon{font-size:1rem;margin-bottom:2px}
+.asset-card .a-val{
+  font-family:'Orbitron',sans-serif;
+  font-size:0.85rem;
+  font-weight:600;
+  color:var(--accent);
+}
+.asset-card .a-label{
+  font-size:0.55rem;
+  color:var(--text-dim);
+  text-transform:uppercase;
+  letter-spacing:0.5px;
+}
 
-/* RESOURCE ROW */
-.resource-row{
-  background:var(--card);
-  border-radius:12px;
-  padding:14px 16px;
+/* Right panel extra stats */
+.r-stat{
   display:flex;
   justify-content:space-between;
   align-items:center;
-  border:1px solid rgba(255,255,255,0.04);
-  margin-bottom:6px;
-}
-.resource-row .rr-label{font-size:0.8rem;color:#fff}
-.resource-row .rr-label small{display:block;font-size:0.6rem;color:var(--text-dim)}
-.resource-row .rr-value{font-family:'Orbitron',monospace;font-size:0.9rem;color:var(--accent3)}
-
-/* CHART SECTION */
-.chart-section{
-  background:var(--card);
-  border-radius:16px;
-  padding:20px;
-  margin-bottom:16px;
-  border:1px solid rgba(255,255,255,0.04);
-}
-.chart-section .ch-title{
+  padding:6px 0;
+  border-bottom:1px solid rgba(255,255,255,0.03);
   font-size:0.75rem;
-  text-transform:uppercase;
-  letter-spacing:1px;
-  color:var(--text-dim);
-  margin-bottom:16px;
 }
-.bars{
+.r-stat .label{color:var(--text-dim)}
+.r-stat .value{
+  font-family:'Orbitron',sans-serif;
+  font-size:0.8rem;
+  font-weight:600;
+}
+.r-stat .value.cyan{color:var(--accent)}
+.r-stat .value.purple{color:var(--purple)}
+.r-stat .value.green{color:var(--green)}
+
+/* Chart bars */
+.chart-bars{
   display:flex;
   align-items:flex-end;
   gap:4px;
-  height:100px;
+  height:60px;
+  margin-top:8px;
 }
-.bar{
+.chart-bar{
   flex:1;
-  border-radius:4px 4px 0 0;
+  border-radius:2px 2px 0 0;
   min-height:4px;
-  transition:all 0.3s;
+  transition:height 0.5s ease;
   position:relative;
 }
-.bar:hover{opacity:0.8;transform:scaleY(1.05);transform-origin:bottom}
-.bar .b-label{
+.chart-bar.accent{background:var(--accent);box-shadow:0 0 6px rgba(0,240,255,0.2)}
+.chart-bar.purple{background:var(--purple);box-shadow:0 0 6px rgba(124,77,255,0.2)}
+.chart-bar.pink{background:var(--accent3);box-shadow:0 0 6px rgba(255,45,149,0.2)}
+.chart-bar.green{background:var(--green);box-shadow:0 0 6px rgba(0,230,118,0.2)}
+.chart-bar .bar-val{
   position:absolute;
-  bottom:-18px;
+  top:-14px;
   left:50%;
   transform:translateX(-50%);
-  font-size:0.5rem;
+  font-size:0.45rem;
   color:var(--text-dim);
   white-space:nowrap;
-}
-.bar .b-val{
-  position:absolute;
-  top:-16px;
-  left:50%;
-  transform:translateX(-50%);
-  font-size:0.55rem;
-  color:var(--accent);
-  font-weight:600;
   opacity:0;
   transition:opacity 0.2s;
 }
-.bar:hover .b-val{opacity:1}
+.chart-bar:hover .bar-val{opacity:1}
 
-/* FOOTER */
-.footer{
-  text-align:center;
-  padding:32px 20px 48px;
-  font-size:0.7rem;
-  color:var(--text-dim);
-  letter-spacing:1px;
+/* Donut */
+.donut-wrapper{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:12px;
+  margin-top:8px;
 }
-.footer .glow{color:var(--accent)}
+.donut{
+  width:70px;
+  height:70px;
+  border-radius:50%;
+  position:relative;
+}
+.donut svg{transform:rotate(-90deg)}
+.donut .center{
+  position:absolute;
+  inset:12px;
+  border-radius:50%;
+  background:var(--bg-card);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-family:'Orbitron',sans-serif;
+  font-size:0.8rem;
+  font-weight:700;
+  color:var(--accent);
+}
+.donut-legend{
+  font-size:0.65rem;
+  color:var(--text-dim);
+}
+.donut-legend .item{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  margin-bottom:3px;
+}
+.donut-legend .dot{
+  width:8px;height:8px;
+  border-radius:2px;
+}
+
+/* Recent activity list */
+.activity-list{
+  margin-top:4px;
+}
+.activity-item{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:5px 0;
+  border-bottom:1px solid rgba(255,255,255,0.03);
+  font-size:0.65rem;
+}
+.activity-item .action{color:var(--text-dim)}
+.activity-item .time{
+  font-family:'Orbitron',sans-serif;
+  font-size:0.5rem;
+  color:var(--accent);
+  letter-spacing:0.5px;
+}
+
+/* HUD corners decoration */
+.hud-corner{position:absolute;width:20px;height:20px;border-color:var(--accent);opacity:0.3}
+.hud-tl{top:8px;left:8px;border-top:2px solid;border-left:2px solid}
+.hud-tr{top:8px;right:8px;border-top:2px solid;border-right:2px solid}
+.hud-bl{bottom:8px;left:8px;border-bottom:2px solid;border-left:2px solid}
+.hud-br{bottom:8px;right:8px;border-bottom:2px solid;border-right:2px solid}
+
+/* Scanning line effect */
+.scan-line{
+  position:absolute;
+  left:0;
+  right:0;
+  height:2px;
+  background:linear-gradient(90deg, transparent, var(--accent), transparent);
+  opacity:0.06;
+  animation:scan 4s linear infinite;
+  pointer-events:none;
+}
+@keyframes scan{
+  0%{top:0}
+  100%{top:100%}
+}
+
+/* Mobile */
+@media(max-width:768px){
+  .main-grid{grid-template-columns:1fr;padding:12px}
+  .top-bar{padding:12px 16px;flex-wrap:wrap;gap:8px}
+  .globe-container{width:200px;height:200px}
+  .asset-grid{grid-template-columns:1fr 1fr}
+  .panel{padding:12px}
+  .top-right{font-size:0.55rem;gap:12px}
+}
 </style>
 </head>
 <body>
 
-<div class="container">
-
-<!-- HERO -->
-<div class="hero">
-  <div class="planet">🌍</div>
-  <h1>CacaoMeraviglia</h1>
-  <p class="sub">Earth2 Portfolio</p>
-  <div class="tag">⏳ Data placeholder — aggiorna con PDF</div>
+<div class="particles">
+  <div class="p"></div><div class="p"></div><div class="p"></div><div class="p"></div>
+  <div class="p"></div><div class="p"></div><div class="p"></div><div class="p"></div>
+  <div class="p"></div><div class="p"></div><div class="p"></div><div class="p"></div>
 </div>
 
-<!-- NET WORTH -->
-<div class="net-worth">
-  <div class="label">Net Worth</div>
-  <div class="value" id="netWorth">E$17,794</div>
-  <div class="change">▲ +311.3% all time</div>
+<div class="top-bar">
+  <div class="top-left">
+    <div class="logo">
+      NEXUS // EARTH2
+      <small>CacaoMeraviglia // Terminal Access</small>
+    </div>
+    <div class="top-status">
+      <span class="status-dot"></span>
+      System Online
+    </div>
+  </div>
+  <div class="top-right">
+    <span>NET: <span class="time" id="networth">E$17,794</span></span>
+    <span>STATUS: <span class="green">ACTIVE</span></span>
+    <span id="clock">00:00:00</span>
+  </div>
 </div>
 
-<!-- STATS -->
-<div class="stats-grid">
-  <div class="stat-card"><div class="icon">🏗️</div><div class="num" id="propsCount">492</div><div class="lbl">Properties</div></div>
-  <div class="stat-card"><div class="icon">🧱</div><div class="num" id="tilesCount">6,940</div><div class="lbl">Tiles</div></div>
-  <div class="stat-card"><div class="icon">⚡</div><div class="num" id="etherCount">2,625</div><div class="lbl">E-ther</div></div>
-  <div class="stat-card"><div class="icon">💠</div><div class="num" id="essenceCount">12,753</div><div class="lbl">Essence</div></div>
-</div>
+<div class="main-grid">
+  <!-- LEFT PANEL -->
+  <div class="panel" style="position:relative">
+    <div class="hud-corner hud-tl"></div>
+    <div class="hud-corner hud-tr"></div>
+    <div class="panel-title">PORTFOLIO <small>REAL-TIME</small></div>
 
-<!-- ASSETS -->
-<div class="section-title">💎 Assets</div>
-<div class="asset-grid" id="assetGrid">
-  <div class="asset-item"><div class="left"><span class="a-icon">💎</span><div><div class="a-name">T1 Jewels <small>×12,373</small></div></div></div><div class="a-value">E$23,982</div></div>
-  <div class="asset-item"><div class="left"><span class="a-icon">🔷</span><div><div class="a-name">T2 Jewels <small>×210</small></div></div></div><div class="a-value">E$31.11</div></div>
-  <div class="asset-item"><div class="left"><span class="a-icon">🟣</span><div><div class="a-name">T3 Jewels <small>×361</small></div></div></div><div class="a-value">E$505.62</div></div>
-  <div class="asset-item"><div class="left"><span class="a-icon">🤖</span><div><div class="a-name">Cydroids <small>×740</small></div></div></div><div class="a-value">E$—</div></div>
-  <div class="asset-item"><div class="left"><span class="a-icon">👤</span><div><div class="a-name">Civilians <small>×1,560</small></div></div></div><div class="a-value">E$—</div></div>
-  <div class="asset-item"><div class="left"><span class="a-icon">⚡</span><div><div class="a-name">Red Energy <small>277,089</small></div></div></div><div class="a-value">⚡</div></div>
-</div>
+    <div class="stat-block">
+      <div class="stat-label">Net Worth <span class="change up">▲ +311.3%</span></div>
+      <div class="stat-value green" id="statNetWorth">E$17,794.74</div>
+      <div class="stat-bar"><div class="fill green" style="width:78%"></div></div>
+    </div>
 
-<!-- RESOURCES -->
-<div class="section-title">📦 Resources</div>
-<div class="resource-row"><div><div class="rr-label">Raw Materials <small>Unmaterialized</small></div></div><div class="rr-value">1,813.84 m³</div></div>
-<div class="resource-row"><div><div class="rr-label">Resource Tiles Owned</div></div><div class="rr-value">13,625</div></div>
+    <div class="stat-block">
+      <div class="stat-label">Properties <span>492 owned</span></div>
+      <div class="stat-value cyan">6,940</div>
+      <div class="stat-bar"><div class="fill accent" style="width:65%"></div></div>
+      <div style="font-size:0.55rem;color:var(--text-dim);margin-top:2px">TOTAL TILES</div>
+    </div>
 
-<!-- E-THER CHART -->
-<div class="chart-section">
-  <div class="ch-title">📈 7-Day E-ther Activity</div>
-  <div class="bars" id="chartBars"></div>
-</div>
+    <div class="stat-block">
+      <div class="stat-label">E-Ther Balance</div>
+      <div class="stat-value purple">2,625.08</div>
+      <div class="stat-bar"><div class="fill purple" style="width:42%"></div></div>
+      <div style="font-size:0.55rem;color:var(--text-dim);margin-top:2px">T1 RESERVES</div>
+    </div>
 
-<div class="footer">
-  <span class="glow">✦</span> CacaoMeraviglia Portfolio <span class="glow">✦</span><br>
-  <small>Dati aggiornati: 26 Maggio 2026</small>
-</div>
+    <div class="stat-block">
+      <div class="stat-label">Essence</div>
+      <div class="stat-value pink">12,753</div>
+      <div class="stat-bar"><div class="fill pink" style="width:55%"></div></div>
+      <div style="font-size:0.55rem;color:var(--text-dim);margin-top:2px">3,110 IN POWER CELLS</div>
+    </div>
 
+    <div class="panel-title" style="margin-top:12px">RESOURCES <small>INVENTORY</small></div>
+    <div class="r-stat"><span class="label">Raw Materials</span><span class="value cyan">1,813.84 m³</span></div>
+    <div class="r-stat"><span class="label">Resource Tiles</span><span class="value green">13,625</span></div>
+    <div class="r-stat"><span class="label">Unmaterialized</span><span class="value purple">YES</span></div>
+
+    <div class="panel-title" style="margin-top:12px">7-DAY E-THER <small>TREND</small></div>
+    <div class="chart-bars" id="etherChart"></div>
+
+    <div class="scan-line"></div>
+  </div>
+
+  <!-- CENTER: GLOBE -->
+  <div class="center-area">
+    <div class="hud-corner hud-tl"></div>
+    <div class="hud-corner hud-tr"></div>
+    <div class="hud-corner hud-bl"></div>
+    <div class="hud-corner hud-br"></div>
+    <div class="scan-line" style="animation-duration:6s"></div>
+
+    <div class="globe-container">
+      <div class="globe-ring"></div>
+      <div class="globe-ring"></div>
+      <div class="globe-ring"></div>
+      <div class="globe-core">
+        <div class="globe-dot dot1"></div>
+        <div class="globe-dot dot2"></div>
+        <div class="globe-dot dot3"></div>
+        <div class="globe-dot dot4"></div>
+        <div class="globe-dot dot5"></div>
+        <div class="globe-dot dot6"></div>
+        <div class="globe-dot dot7"></div>
+      </div>
+    </div>
+
+    <div class="globe-label">
+      <div class="main">CACAOMERAVIGLIA</div>
+      <div class="sub">Portfolio // Sector Analysis</div>
+    </div>
+  </div>
+
+  <!-- RIGHT PANEL -->
+  <div class="panel" style="position:relative">
+    <div class="hud-corner hud-tl"></div>
+    <div class="hud-corner hud-tr"></div>
+    <div class="hud-corner hud-bl"></div>
+    <div class="panel-title">ASSETS <small>HOLDINGS</small></div>
+
+    <div class="asset-grid">
+      <div class="asset-card"><div class="a-icon">💎</div><div class="a-val">12,373</div><div class="a-label">T1 Jewels</div></div>
+      <div class="asset-card"><div class="a-icon">💎</div><div class="a-val">210</div><div class="a-label">T2 Jewels</div></div>
+      <div class="asset-card"><div class="a-icon">💎</div><div class="a-val">361</div><div class="a-label">T3 Jewels</div></div>
+      <div class="asset-card"><div class="a-icon">🤖</div><div class="a-val">740</div><div class="a-label">Cydroids</div></div>
+      <div class="asset-card"><div class="a-icon">👤</div><div class="a-val">1,560</div><div class="a-label">Civilians</div></div>
+      <div class="asset-card"><div class="a-icon">⚡</div><div class="a-val">277k</div><div class="a-label">Red Energy</div></div>
+    </div>
+
+    <div class="panel-title" style="margin-top:16px">JEWEL VALUE <small>MARKET</small></div>
+    <div class="r-stat"><span class="label">T1 Jewels</span><span class="value cyan">E$23,982</span></div>
+    <div class="r-stat"><span class="label">T2 Jewels</span><span class="value purple">E$31.11</span></div>
+    <div class="r-stat"><span class="label">T3 Jewels</span><span class="value pink">E$505.62</span></div>
+    <div class="r-stat"><span class="label">Total Jewel Value</span><span class="value green">E$24,518.73</span></div>
+
+    <div class="panel-title" style="margin-top:16px">ALLOCATION <small>DONUT</small></div>
+    <div class="donut-wrapper">
+      <div class="donut">
+        <svg width="70" height="70" viewBox="0 0 36 36">
+          <path d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="rgba(255,255,255,0.04)" stroke-width="3"/>
+          <path d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="#00f0ff" stroke-width="3" stroke-dasharray="62, 38" stroke-linecap="round"/>
+          <path d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="#7c4dff" stroke-width="3" stroke-dasharray="28, 72" stroke-dashoffset="-62" stroke-linecap="round"/>
+        </svg>
+        <div class="center">62%</div>
+      </div>
+      <div class="donut-legend">
+        <div class="item"><span class="dot" style="background:var(--accent)"></span> Jewels 62%</div>
+        <div class="item"><span class="dot" style="background:var(--purple)"></span> Resources 28%</div>
+        <div class="item"><span class="dot" style="background:var(--green)"></span> Liquidity 10%</div>
+      </div>
+    </div>
+  </div>
 </div>
 
 <script>
-// E-ther chart data (simulated based on the 2,625 total)
-const etherHistory = [2450, 2490, 2520, 2560, 2580, 2610, 2625];
-const days = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+// Clock
+function updateClock(){
+  const now = new Date();
+  document.getElementById('clock').textContent = now.toTimeString().slice(0,8);
+}
+setInterval(updateClock, 1000);
+updateClock();
 
-const chartBars = document.getElementById('chartBars');
-const maxVal = Math.max(...etherHistory);
-etherHistory.forEach((v, i) => {
-  const pct = (v / maxVal) * 100;
-  const bar = document.createElement('div');
-  bar.className = 'bar';
-  bar.style.height = pct + '%';
-  bar.style.background = `linear-gradient(180deg, ${pct > 90 ? '#7c3aed' : pct > 70 ? '#00f0ff' : '#1e3a5f'}, ${pct > 80 ? '#00f0ff' : '#112240'})`;
-  bar.innerHTML = `<div class="b-val">${v}</div><div class="b-label">${days[i]}</div>`;
-  chartBars.appendChild(bar);
-});
+// 7-day ether chart — randomized but realistic
+(function(){
+  const chart = document.getElementById('etherChart');
+  const data = [45, 52, 48, 55, 50, 58, 62];
+  const colors = ['purple','accent','pink','accent','green','purple','accent'];
+  const max = Math.max(...data);
+  data.forEach((v,i) => {
+    const bar = document.createElement('div');
+    bar.className = 'chart-bar ' + colors[i % colors.length];
+    bar.style.height = Math.max(4, (v/max)*60) + 'px';
+    bar.innerHTML = `<span class="bar-val">${v}</span>`;
+    chart.appendChild(bar);
+  });
+})();
 </script>
 </body>
 </html>
